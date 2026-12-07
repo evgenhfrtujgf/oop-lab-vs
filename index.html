@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Food Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Fast Food Simulator</h1>
+    <p>Симуляция работы ресторана быстрого питания</p>
+</header>
+
+<section class="settings">
+    <h2>Настройки симуляции</h2>
+
+    <div class="inputs">
+
+        <label>
+            Интервал появления покупателей (мс):
+            <input type="number" id="customerInterval" value="3000" min="100">
+        </label>
+
+        <label>
+            Время приготовления заказа (мс):
+            <input type="number" id="cookingInterval" value="5000" min="100">
+        </label>
+
+        <label>
+            Количество сотрудников на приёме заказов:
+            <input type="number" id="orderTakerCount" value="1" min="1" max="20">
+        </label>
+
+        <label>
+            Количество поваров:
+            <input type="number" id="cookCount" value="1" min="1" max="20">
+        </label>
+
+        <label>
+    Время выбора блюда покупателем (мс):
+    <input type="number" id="decisionTime" value="3000" min="100">
+</label>
+
+    </div>
+
+    <div id="message"></div>
+
+    <button id="startButton">Start</button>
+    <button id="stopButton" disabled>Stop</button>
+</section>
+
+<main class="areas">
+
+    <section class="area">
+        <h2>Customers</h2>
+        <p>Ожидают оформления:</p>
+        <div class="number" id="customerCount">0</div>
+    </section>
+
+    <section class="area">
+        <h2>Order Taker</h2>
+        <p>Текущие заказы:</p>
+        <div class="number" id="currentOrder">—</div>
+    </section>
+
+    <section class="area">
+        <h2>Kitchen</h2>
+        <p>Готовятся заказы:</p>
+        <div class="number" id="cookingOrder">—</div>
+        <p>Очередь заказов:</p>
+        <div class="number" id="kitchenQueue">0</div>
+    </section>
+
+    <section class="area">
+        <h2>Pickup</h2>
+        <p>Готовый заказ:</p>
+        <div class="number" id="readyOrder">—</div>
+        <p>Ожидают выдачи:</p>
+        <div class="number" id="servingCount">0</div>
+    </section>
+
+</main>
+
+<section class="restaurant">
+    <h2>Схема работы ресторана</h2>
+
+    <div class="restaurant-layout">
+
+        <div class="station">
+            <h3>👥 Customers</h3>
+            <div id="customerVisual" class="visual-items">
+                Ожидание покупателей
+            </div>
+        </div>
+
+        <div class="station">
+            <h3>🧾 Order Taker</h3>
+            <div id="orderVisual" class="visual-items">
+                Касса свободна
+            </div>
+        </div>
+
+        <div class="station">
+            <h3>👨‍🍳 Kitchen</h3>
+            <div id="kitchenVisual" class="visual-items">
+                Кухня ожидает заказов
+            </div>
+        </div>
+
+        <div class="station">
+            <h3>📦 Pickup</h3>
+            <div id="pickupVisual" class="visual-items">
+                Заказов пока нет
+            </div>
+        </div>
+
+        <div class="station dining">
+            <h3>🍽 Dining Area</h3>
+            <div id="diningVisual" class="visual-items">
+                Зона посетителей
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="log">
+    <h2>История событий</h2>
+    <div id="eventLog">Симуляция ещё не запущена.</div>
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
